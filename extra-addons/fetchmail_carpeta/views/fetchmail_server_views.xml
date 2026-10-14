@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_email_server_form_inherit_carpeta" model="ir.ui.view">
+        <field name="name">fetchmail.server.form.inherit.carpeta</field>
+        <field name="model">fetchmail.server</field>
+        <field name="inherit_id" ref="mail.view_email_server_form"/>
+        <field name="arch" type="xml">
+            <!-- Junto a usuario/contraseña: igual que ellos, solo editable sin confirmar -->
+            <xpath expr="//field[@name='password']" position="after">
+                <field name="carpeta_imap"
+                    invisible="server_type != 'imap'"
+                    readonly="state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
