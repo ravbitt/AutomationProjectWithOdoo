@@ -11,6 +11,11 @@ COPY --chown=odoo:odoo extra-addons /mnt/extra-addons
 # Copiar el archivo de configuración personalizado
 COPY --chown=odoo:odoo odoo.conf /etc/odoo/odoo.conf
 
+# Fija la contraseña maestra desde ODOO_ADMIN_PASSWD antes de arrancar
+COPY --chmod=755 entrypoint-ml.sh /entrypoint-ml.sh
+ENTRYPOINT ["/entrypoint-ml.sh"]
+CMD ["odoo"]
+
 # Copiar script de diagnóstico con permisos de ejecución
 COPY --chmod=755 diagnostic.sh /diagnostic.sh
 

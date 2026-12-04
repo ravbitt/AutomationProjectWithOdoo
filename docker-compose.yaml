@@ -7,8 +7,12 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: odoo_app
+    # Solo accesible desde la propia VPS: el tráfico real entra por el proxy
+    # de Coolify a través de la red "coolify". Publicado en todas las
+    # interfaces, Docker abría el 8069 a internet por HTTP sin cifrar,
+    # saltándose Cloudflare y el firewall.
     ports:
-      - "8069:8069"
+      - "127.0.0.1:8069:8069"
     volumes:
       # Persistencia de archivos (imágenes, facturas, etc.)
       - odoo-data:/var/lib/odoo
@@ -18,6 +22,7 @@ services:
           - HOST=${HOST}
           - USER=${USER}
           - PASSWORD=${PASSWORD}
+          - ODOO_ADMIN_PASSWD=${ODOO_ADMIN_PASSWD}
     restart: always
     networks:
       - coolify
